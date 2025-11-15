@@ -1,0 +1,20 @@
+<?php
+// app/Http/Middleware/IsStudent.php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class IsStudent
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        if (!auth()->check() || !auth()->user()->isStudent()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return $next($request);
+    }
+}
